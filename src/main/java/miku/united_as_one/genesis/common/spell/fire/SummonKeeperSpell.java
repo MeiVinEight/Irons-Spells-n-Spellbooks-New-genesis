@@ -43,15 +43,10 @@ public class SummonKeeperSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
-            Component.translatable(
-                "ui.irons_spellbooks.summon_count", getRecastCount(spellLevel, caster)
-            ),
-            Component.translatable(
-                "ui.irons_spellbooks.hp", Utils.stringTruncation(getSummonHealth(spellLevel), 1)
-            ),
-            Component.translatable(
-                "ui.irons_spellbooks.damage", Utils.stringTruncation(getSummonDamage(spellLevel), 1)
-            )
+            Component.translatable("ui.irons_spellbooks.summon_count", getRecastCount(spellLevel, caster)),
+            Component.translatable("ui.irons_spellbooks.hp", Utils.stringTruncation(getSummonHealth(spellLevel), 1)),
+            Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getSummonDamage(spellLevel), 1)),
+            Component.translatable("ui.irons_spellbooks.duration", Utils.timeFromTicks(getSummonDuration(), 1))
         );
     }
 
@@ -94,12 +89,16 @@ public class SummonKeeperSpell extends AbstractSpell {
         return 5 + (spellLevel - 1) * 5;
     }
 
+    private int getSummonDuration() {
+        return 20 * 90;
+    }
+
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         PlayerRecasts rs = playerMagicData.getPlayerRecasts();
         if (!rs.hasRecastForSpell(this)) {
             SummonedEntitiesCastData SD = new SummonedEntitiesCastData();
-            int ST = 20 * 90;
+            int ST = getSummonDuration();
 
             for (int i = 0; i < getRecastCount(spellLevel, entity); i++) {
                 SummonedKeeperEntity keeper = new SummonedKeeperEntity(level);
